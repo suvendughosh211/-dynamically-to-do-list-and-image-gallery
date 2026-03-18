@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Organize Your Life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo"><i class="fa-solid fa-check-double"></i> TaskFlow</div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container hero-content">
+            <h1>Organize everything in your life.</h1>
+            <p>Easily plan your schedule, track time, stay focused, and develop good habits.</p>
+            <div class="hero-buttons">
+                <a href="#features" class="btn-primary btn-lg">See Features</a>
+                <a href="#gallery" class="btn-outline btn-lg">View Gallery</a>
+            </div>
+            
+            <!-- Interactive Demo -->
+            <div class="demo-container">
+                <div class="demo-label">Try it: Add a task, check it, watch it fade away</div>
+                <div class="task-input-wrapper">
+                    <input type="text" id="demoTaskInput" placeholder="e.g., Buy groceries...">
+                    <button id="demoAddBtn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <ul id="demoTaskList" class="demo-list"></ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Benefits Strip -->
+    <section class="benefits-strip">
+        <div class="container">
+            <div class="benefit-item"><i class="fa-regular fa-calendar-check"></i><span>Plan Schedule</span></div>
+            <div class="benefit-item"><i class="fa-solid fa-stopwatch"></i><span>Track Time</span></div>
+            <div class="benefit-item"><i class="fa-solid fa-brain"></i><span>Stay Focused</span></div>
+            <div class="benefit-item"><i class="fa-solid fa-images"></i><span>Visualize</span></div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Rich and diverse features to meet your unique needs</h2>
+                <p>Click the buttons below to try the tools instantly.</p>
+            </div>
+            
+            <div class="features-grid">
+                
+                <!-- Pomodoro -->
+                <div class="feature-card large">
+                    <div class="card-visual pomodoro-visual"><div class="clock-face"><span class="time" id="pomo-preview">25:00</span><i class="fa-solid fa-play-circle"></i></div></div>
+                    <div class="icon-box"><i class="fa-solid fa-clock"></i></div>
+                    <h3>Pomodoro Clock</h3>
+                    <p>Break down complex tasks. Set custom focus times and conquer procrastination.</p>
+                    <button class="feature-btn" onclick="openModal('pomodoro-modal')">Start Timer</button>
+                </div>
+
+                <!-- Smart Alarm -->
+                <div class="feature-card large">
+                    <div class="card-visual alarm-visual"><i class="fa-solid fa-bell-ring"></i><div class="alarm-time" id="alarm-preview">--:--</div><div class="alarm-label">Smart Alarm</div></div>
+                    <div class="icon-box"><i class="fa-solid fa-bell"></i></div>
+                    <h3>Smart Alarm Clock</h3>
+                    <p>Set alarms with live countdowns. Features loud ringing until dismissed.</p>
+                    <button class="feature-btn" onclick="openModal('alarm-modal')">Set Alarm</button>
+                </div>
+
+                <!-- Daily Timeline -->
+                <div class="feature-card">
+                    <div class="card-visual timeline-visual">
+                        <div class="timeline-line">
+                            <div class="t-point" style="top: 10%"><span>9 AM</span></div>
+                            <div class="t-point" style="top: 40%"><span>12 PM</span></div>
+                            <div class="t-point" style="top: 70%"><span>3 PM</span></div>
+                        </div>
+                    </div>
+                    <div class="icon-box"><i class="fa-solid fa-route"></i></div>
+                    <h3>Daily Timeline</h3>
+                    <p>Visualize your daily routine and work blocks in a clear vertical timeline.</p>
+                    <button class="feature-btn" onclick="openModal('timeline-modal')">View Timeline</button>
+                </div>
+
+                <!-- Dynamic Image Gallery -->
+                <div class="feature-card">
+                    <div class="card-visual gallery-visual">
+                        <div class="gallery-grid-mini">
+                            <div class="mini-img" style="background:#ffd1dc"></div>
+                            <div class="mini-img" style="background:#c1e1ff"></div>
+                            <div class="mini-img" style="background:#d4f0c1"></div>
+                        </div>
+                    </div>
+                    <div class="icon-box"><i class="fa-solid fa-image"></i></div>
+                    <h3>Image Gallery</h3>
+                    <p>Upload from device or paste URL. Organize your visual inspiration.</p>
+                    <button class="feature-btn" onclick="openModal('gallery-modal')">Open Gallery</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Image Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>My Inspiration Gallery</h2>
+                <p>Add images by uploading from your device or pasting a URL link.</p>
+            </div>
+            
+            <!-- Dual Input Controls -->
+            <div class="gallery-controls">
+                <!-- Option 1: Upload -->
+                <input type="file" id="imgFileInput" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
+                <label for="imgFileInput" class="btn-primary" style="cursor: pointer; display: flex; align-items: center; gap: 8px; white-space: nowrap;">
+                    <i class="fa-solid fa-upload"></i> Upload Image
+                </label>
+                
+                <!-- Option 2: URL -->
+                <div style="display: flex; gap: 10px; flex: 1; max-width: 500px;">
+                    <input type="text" id="imgUrlInput" placeholder="Paste image URL here..." style="flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 50px; outline: none;">
+                    <button class="btn-outline" onclick="addImageFromUrl()" style="margin: 0; padding: 12px 20px;">
+                        <i class="fa-solid fa-link"></i> Add
+                    </button>
+                </div>
+            </div>
+            
+            <div id="mainGallery" class="main-gallery-grid">
+                <!-- Images added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h2>Connect With Me</h2>
+                    <p>Have feedback? Fill out the form to get in touch.</p>
+                    <div class="info-items">
+                        <div class="info-item"><i class="fa-solid fa-envelope"></i><span>support@taskflow.com</span></div>
+                        <div class="info-item"><i class="fa-brands fa-twitter"></i><span>@taskflow_app</span></div>
+                    </div>
+                </div>
+                <div class="contact-form-card">
+                    <h3>Send Feedback</h3>
+                    <form id="feedbackForm" novalidate>
+                        <div class="form-group"><label>Name</label><input type="text" id="name"><small class="error-msg" id="nameError">Required</small></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="email"><small class="error-msg" id="emailError">Valid email required</small></div>
+                        <div class="form-group"><label>Message</label><textarea id="message" rows="4"></textarea><small class="error-msg" id="messageError">Required</small></div>
+                        <button type="submit" class="btn-primary btn-full">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer><div class="container"><p>&copy; 2026 TaskFlow. All rights reserved.</p></div></footer>
+
+    <!-- MODALS -->
+
+    <!-- Pomodoro Modal -->
+    <div id="pomodoro-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('pomodoro-modal')">&times;</span>
+            <h2>Pomodoro Timer</h2>
+            <div class="timer-display" id="pomo-display">25:00</div>
+            <div class="timer-inputs">
+                <input type="number" id="pomo-min" placeholder="Min" value="25" min="1" max="60">
+                <input type="number" id="pomo-sec" placeholder="Sec" value="0" min="0" max="59">
+                <button class="btn-outline" style="padding: 5px 10px;" onclick="updatePomoPreview()">Set</button>
+            </div>
+            <div class="timer-controls">
+                <button class="btn-primary" onclick="startTimer('pomo-display')">Start</button>
+                <button class="btn-outline" onclick="resetTimer('pomo-display')">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alarm Modal -->
+    <div id="alarm-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('alarm-modal')">&times;</span>
+            <h2>Smart Alarm</h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Keep this tab open for sound.</p>
+            <input type="time" id="alarm-input" style="width:100%; padding:10px; margin:15px 0; font-size:1.2rem;">
+            <button class="btn-primary btn-full" onclick="setAlarm()">Set Alarm</button>
+            
+            <div id="alarm-countdown-box" style="margin-top: 20px; display:none;">
+                <p>Time remaining:</p>
+                <div class="timer-display" id="alarm-countdown" style="font-size: 2.5rem; color: #6E85D9;">00:00:00</div>
+            </div>
+
+            <div id="alarm-ringing-box" style="margin-top: 20px; display:none; text-align: center;">
+                <i class="fa-solid fa-bell" style="font-size: 3rem; color: #EF4444; animation: ring 0.5s infinite;"></i>
+                <h3 style="color: #EF4444; margin: 10px 0;">ALARM RINGING!</h3>
+                <button class="btn-primary" style="background: #EF4444;" onclick="stopAlarm()">STOP ALARM</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline Modal -->
+    <div id="timeline-modal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-btn" onclick="closeModal('timeline-modal')">&times;</span>
+            <h2>Daily Routine</h2>
+            <div class="timeline-container">
+                <div class="t-item"><div class="t-time">08:00 AM</div><div class="t-content"><h4>Morning Standup</h4><p>Team sync.</p></div></div>
+                <div class="t-item"><div class="t-time">10:00 AM</div><div class="t-content"><h4>Deep Work</h4><p>Coding session.</p></div></div>
+                <div class="t-item"><div class="t-time">01:00 PM</div><div class="t-content"><h4>Lunch</h4><p>Break.</p></div></div>
+                <div class="t-item"><div class="t-time">03:00 PM</div><div class="t-content"><h4>Meeting</h4><p>Client call.</p></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal (With Both Inputs) -->
+    <div id="gallery-modal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-btn" onclick="closeModal('gallery-modal')">&times;</span>
+            <h2>Quick Gallery</h2>
+            
+            <div class="gallery-controls" style="margin-bottom: 15px; flex-wrap: wrap;">
+                <!-- Upload Button -->
+                <input type="file" id="modalFileInput" accept="image/*" style="display: none;" onchange="handleModalFileSelect(event)">
+                <label for="modalFileInput" class="btn-primary" style="cursor: pointer; flex: 1; text-align: center; min-width: 140px;">
+                    <i class="fa-solid fa-upload"></i> Upload
+                </label>
+                
+                <!-- URL Input -->
+                <div style="display: flex; gap: 5px; flex: 2; min-width: 200px;">
+                    <input type="text" id="modalUrlInput" placeholder="Image URL..." style="flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 50px; outline: none;">
+                    <button class="btn-outline" onclick="addModalImageFromUrl()" style="margin: 0; padding: 10px 15px;">
+                        <i class="fa-solid fa-link"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="modalGallery" class="main-gallery-grid" style="grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); max-height: 300px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
